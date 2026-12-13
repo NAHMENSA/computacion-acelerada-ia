@@ -1,0 +1,23 @@
+﻿=== Entorno CPU local ===
+Python: Python 3.11.4
+JAX: 0.10.2 cpu [CpuDevice(id=0)]
+
+=== CPU ===
+Name: Intel(R) Core(TM) i7-5500U CPU @ 2.40GHz
+Cores: 2
+LogicalProcessors: 4
+MaxClockSpeedMHz: 2401
+
+=== Memoria ===
+TotalPhysicalMemoryBytes: 17048907776
+TotalPhysicalMemoryGiB: 15.88
+
+=== GPU local ===
+Name: Intel(R) HD Graphics 5500
+AdapterRAMBytes: 1073741824
+Name: AMD FirePro M4150
+AdapterRAMBytes: 1073741824
+nvidia-smi: NOT FOUND
+
+=== OS ===
+Microsoft Windows 10 Pro 10.0.19045
