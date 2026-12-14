@@ -1,0 +1,41 @@
+Mon Dec 14 01:59:14 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.13             Driver Version: 595.112.13     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A4000               On  |   00000000:DA:00.0 Off |                    0 |
+| 41%   38C    P8             16W /  140W |       1MiB /  15352MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+CPU(s):                                  80
+Model name:                              Intel(R) Xeon(R) Gold 6133 CPU @ 2.50GHz
+
+               total        used        free      shared  buff/cache   available
+Mem:             314          71          96           3         146         239
+
+Python 3.10.12
+
+Name: jax
+Version: 0.6.2
+Name: jaxlib
+Version: 0.6.2
+Name: jax-cuda12-plugin
+Version: 0.6.2
+Name: ml_dtypes
+Version: 0.7.0
+Name: numpy
+Version: 1.26.4
+
+Verificacion de dispositivo JAX: ver primera linea de gpu_ejemplo_sintetico.txt (0.6.2 gpu [CudaDevice(id=0)]).
