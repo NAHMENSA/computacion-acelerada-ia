@@ -17,7 +17,7 @@
 
 Se preparó un entorno reproducible con Python 3.11.4 y JAX 0.10.2 sobre CPU local, y un Pod GPU en RunPod (NVIDIA RTX A4000, JAX 0.6.2 con `jax-cuda12`), se ejecutó el instrumento docente `bench.py` sin alteraciones y se implementó una carga delimitada de Wellness en JAX (`wellness_load.py`). Ambas ejecuciones imprimen el dispositivo antes de medir, usan semilla fija, transfieren los tensores con `device_put` fuera del cronómetro, realizan una primera llamada, tres calentamientos, 30 muestras y mediana, y verifican equivalencia numérica con `rtol=1e-4, atol=1e-4`.
 
-**Resultado principal:** la ruta CPU y la ruta GPU quedaron medidas y verificadas. En `bench.py` (512×512) la GPU es **34–35× más rápida** que la CPU (p50); con `jit` el tiempo baja de 6.06 ms a 0.17 ms. La carga Wellness pequeña (8×384) **no acelera sin `jit`** (0.87× CPU/GPU) por *launch overhead*, y con `jit` queda en **1.62×**. Como valor agregado se midió el encoder real `all-MiniLM-L6-v2` (PyTorch/sentence-transformers), con **24.7× de speed-up GPU vs CPU** y diferencia máxima de `1.64e-07` entre embeddings. El Pod se creó para la evidencia y **se destruyó al terminar**; el costo fue de aproximadamente **$0.13 USD** ($0.25/h).
+**Resultado principal:** la ruta CPU y la ruta GPU quedaron medidas y verificadas. En `bench.py` (512×512) la GPU es **34–35× más rápida** que la CPU (p50); con `jit` el tiempo baja de 6.06 ms a 0.17 ms. La carga Wellness pequeña (8×384) **no acelera sin `jit`** (0.87× CPU/GPU) por *launch overhead*, y con `jit` queda en **1.62×**. Como valor agregado se midió el encoder real `all-MiniLM-L6-v2` (PyTorch/sentence-transformers), con **24.7× de speed-up GPU vs CPU** y diferencia máxima de `1.64e-07` entre embeddings. El Pod se creó para la evidencia y **se destruyó al terminar**; el costo fue de **$0.23 USD** (56 min a $0.25/h).
 
 ---
 
@@ -183,7 +183,7 @@ Nota: `jax[cuda11_pip]` **ya no existe** en las versiones actuales de JAX (se re
 - **Throughput Wellness GPU (lote 8, p50):** ≈ **7,954 textos/s** sin JIT y ≈ **58,855 textos/s** con JIT.
 - **Equivalencia:** `max_abs_diff = 9.16e-05` en Wellness (`atol=1e-4`); `assert_allclose` superado en ambas variantes y en `bench.py`.
 - **Valor agregado — encoder real `all-MiniLM-L6-v2`:** p50 de **295.5963 ms** en CPU del Pod vs **11.9605 ms** en GPU → **24.7×**; `max_abs_diff = 1.64e-07`.
-- **Costo:** Pod RTX A4000 a **$0.25/h** en Secure Cloud, activo menos de una hora (≈ **$0.13 USD**); destruido al finalizar.
+- **Costo:** Pod RTX A4000 a **$0.25/h** en Secure Cloud, **56 min** de facturación (≈ **$0.23 USD**); destruido al finalizar y verificado con `get-pod` (404) y `list-pods` (vacío).
 
 La tabla consolidada y las muestras están en `tabla_tiempos.md` y `salidas/`.
 
@@ -226,7 +226,7 @@ La tabla consolidada y las muestras están en `tabla_tiempos.md` y `salidas/`.
 | V-7 | Fecha/versión | **Resuelto:** 2026-12-13, versión 1.0; la fuente fija entrega 10/11/2026 (validar vigencia). |
 | V-8 | Ceremonias/artefactos de gestión | **Pendiente.** |
 | V-9 | CI para este Sprint | **No requerido por las fuentes; no configurado.** |
-| V-10 | Costo/cuota | **Resuelto:** CPU local $0; GPU RTX A4000 a $0.25/h, ≈$0.13 por la sesión de medición; Pod destruido. |
+| V-10 | Costo/cuota | **Resuelto:** CPU local $0; GPU RTX A4000 a $0.25/h, $0.23 por 56 min de sesión; Pod destruido. |
 | V-11 | Versión de framework | **Resuelto:** CPU JAX 0.10.2 / Python 3.11.4; GPU JAX 0.6.2 / Python 3.10.12 (limitación de imagen documentada). |
 | V-12 | Modelo local / acceso HF | **Resuelto parcial:** se descargó y midió `all-MiniLM-L6-v2` desde Hugging Face en el Pod; no se versionaron pesos. |
 | V-13 | Entrega por GitHub | **Resuelto:** rama `feature/sprint1-infra-team5` en `computacion-acelerada-ia`. |
