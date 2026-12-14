@@ -1,6 +1,6 @@
 # Diagrama de ejecución — Sprint 1 (Team 5)
 
-**SHA de evidencia:** `e7aca60995d15913c3ca251ba7fdf8e6117d503d`
+**SHA de evidencia:** GPU `7cdfb8e8b5c20e5646eee27750dad854fde3d82f` · CPU `e7aca60995d15913c3ca251ba7fdf8e6117d503d`
 
 ```mermaid
 flowchart LR
@@ -29,4 +29,4 @@ flowchart LR
 - `jax.jit(multiply)` compila la multiplicación matricial con XLA.
 - `jax.jit(infer)` compila el MLP de Wellness con XLA.
 - La primera llamada de cada variante incluye la compilación; las siguientes usan el ejecutable compilado.
-- En CPU, `jaxlib` usa el cliente XLA CPU. En GPU, el backend CUDA de JAX usaría XLA GPU.
+- En CPU, `jaxlib` usa el cliente XLA CPU. En GPU, `jax-cuda12-plugin` usa XLA GPU sobre cuBLAS/cuDNN.
